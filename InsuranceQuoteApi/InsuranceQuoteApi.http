@@ -1,0 +1,6 @@
+@InsuranceQuoteApi_HostAddress = http://localhost:5001
+
+GET {{InsuranceQuoteApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

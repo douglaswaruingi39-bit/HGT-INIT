@@ -1,0 +1,446 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGTL | Insurance Client Portal</title>
+    <link rel="stylesheet"  href="style.css">
+</head>
+<body>
+
+    <!-- LANDING PAGE -->
+    <section id="landingPage" class="landing">
+        <nav class="landing-nav">
+            <div class="logo">HGTL<span>.</span></div>
+            <div>
+                <button class="btn-outline" onclick="showPage('loginPage')">Login</button>
+                <button class="btn-primary" onclick="showPage('registerPage')">Get Started</button>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">HGTL INSURANCE CLIENT PORTAL</span>
+                <h1>Your Insurance.<br><span>Your Choices.</span></h1>
+                <p>
+                    Access insurance services, request quotations,
+                    compare offers and manage your insurance policies
+                    from one convenient platform.
+                </p>
+                <button class="btn-primary large"
+                        onclick="showPage('registerPage')">
+                    Create Your Account →
+                </button>
+                <button class="btn-outline large"
+                        onclick="showPage('loginPage')">
+                    Customer Login
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-icon">🛡️</div>
+                    <h2>Insurance Made Simple</h2>
+                    <p>One application. Multiple quotation opportunities.</p>
+                    <div class="hero-line"></div>
+                    <div class="hero-feature">✓ Multiple insurer options</div>
+                    <div class="hero-feature">✓ Transparent comparisons</div>
+                    <div class="hero-feature">✓ Convenient online access</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="registerPage" class="auth-page hidden">
+        <div class="auth-card">
+            <div class="logo">HGTL<span>.</span></div>
+            <h2>Create Account</h2>
+            <p class="muted">Register to access HGTL insurance services.</p>
+
+            <form id="registerForm">
+                <label>Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="regEmail" placeholder="example@email.com" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="regPhone" placeholder="+254..." required>
+
+                <label>Customer Type</label>
+                <select id="regType" required>
+                    <option value="">Select customer type</option>
+                    <option>Individual</option>
+                    <option>Business</option>
+                </select>
+
+                <label>Password</label>
+                <input type="password" id="regPassword"
+                       placeholder="Minimum 10 characters" minlength="10" required>
+
+                <label>Confirm Password</label>
+                <input type="password" id="regConfirm"
+                       placeholder="Confirm password" required>
+
+                <button class="btn-primary full" type="submit">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="#" onclick="showPage('loginPage')">Login</a>
+            </p>
+            <a href="#" onclick="showPage('landingPage')">← Back Home</a>
+        </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="auth-page hidden">
+        <div class="auth-card">
+            <div class="logo">HGTL<span>.</span></div>
+            <h2>Welcome Back</h2>
+            <p class="muted">Login to your customer account.</p>
+
+            <form id="loginForm">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+
+                <button class="btn-primary full" type="submit">Login</button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="#" onclick="showPage('registerPage')">Register</a>
+            </p>
+            <a href="#" onclick="showPage('landingPage')">← Back Home</a>
+        </div>
+    </section>
+
+    <!-- CUSTOMER APPLICATION -->
+    <section id="portalPage" class="hidden">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">HGTL<span>.</span></div>
+            <p class="sidebar-label">CUSTOMER PORTAL</p>
+
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-section="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#" class="nav-link" data-section="products">
+                    <span>◈</span> Insurance Products
+                </a>
+                <a href="#" class="nav-link" data-section="request">
+                    <span>＋</span> Request Quotation
+                </a>
+                <a href="#" class="nav-link" data-section="quotations">
+                    <span>▤</span> My Quotations
+                </a>
+                <a href="#" class="nav-link" data-section="offers">
+                    <span>⇄</span> Available Offers
+                </a>
+                <a href="#" class="nav-link" data-section="policies">
+                    <span>◉</span> My Policies
+                </a>
+                <a href="#" class="nav-link" data-section="profile">
+                    <span>♙</span> My Profile
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <p class="muted">HGTL Insurance Portal</p>
+                <button class="logout-btn" onclick="logout()">↪ Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <div>
+                    <h3>Customer Portal</h3>
+                    <small class="muted">Insurance management system</small>
+                </div>
+                <div class="top-user">
+                    <span class="notification">♧</span>
+                    <div class="avatar" id="userAvatar">H</div>
+                    <div>
+                        <strong id="topUserName">Customer</strong>
+                        <small class="muted">Customer</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+
+                <!-- DASHBOARD -->
+                <section id="dashboard" class="content-section">
+                    <div class="welcome">
+                        <div>
+                            <span class="eyebrow">CUSTOMER OVERVIEW</span>
+                            <h1>Welcome, <span id="welcomeName">Customer</span></h1>
+                            <p class="muted">Manage your insurance from one place.</p>
+                        </div>
+                        <button class="btn-primary"
+                                onclick="navigate('request')">
+                            + New Quotation
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span>Total Requests</span>
+                            <h2 id="totalRequests">0</h2>
+                            <small>All quotation requests</small>
+                        </div>
+                        <div class="stat-card">
+                            <span>Pending Requests</span>
+                            <h2 id="pendingRequests">0</h2>
+                            <small>Awaiting offers</small>
+                        </div>
+                        <div class="stat-card">
+                            <span>Available Offers</span>
+                            <h2 id="availableOffers">0</h2>
+                            <small>Ready for review</small>
+                        </div>
+                        <div class="stat-card">
+                            <span>Accepted Offers</span>
+                            <h2 id="acceptedOffers">0</h2>
+                            <small>Customer approvals</small>
+                        </div>
+                    </div>
+
+                    <div class="section-heading">
+                        <h2>Quick Services</h2>
+                    </div>
+
+                    <div class="quick-grid">
+                        <div class="quick-card" onclick="navigate('products')">
+                            <div class="quick-icon">🛡️</div>
+                            <h3>Insurance Products</h3>
+                            <p>Explore insurance categories.</p>
+                        </div>
+                        <div class="quick-card" onclick="navigate('request')">
+                            <div class="quick-icon">📝</div>
+                            <h3>Request Quotation</h3>
+                            <p>Submit a new application.</p>
+                        </div>
+                        <div class="quick-card" onclick="navigate('offers')">
+                            <div class="quick-icon">📊</div>
+                            <h3>Compare Offers</h3>
+                            <p>Review available insurer offers.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h2>Recent Quotation Requests</h2>
+                        <div id="recentRequests"></div>
+                    </div>
+                </section>
+
+                <!-- PRODUCTS -->
+                <section id="products" class="content-section hidden">
+                    <div class="section-heading">
+                        <div>
+                            <h1>Insurance Products</h1>
+                            <p class="muted">Choose the insurance cover you need.</p>
+                        </div>
+                    </div>
+
+                    <div class="products-grid">
+                        <div class="product-card" onclick="selectProduct('Motor Insurance')">
+                            <div class="product-icon">🚗</div>
+                            <h3>Motor Insurance</h3>
+                            <p>Insurance solutions for private and commercial vehicles.</p>
+                            <button class="btn-outline">Request Quote →</button>
+                        </div>
+
+                        <div class="product-card" onclick="selectProduct('Medical Insurance')">
+                            <div class="product-icon">🏥</div>
+                            <h3>Medical Insurance</h3>
+                            <p>Explore medical and healthcare insurance options.</p>
+                            <button class="btn-outline">Request Quote →</button>
+                        </div>
+
+                        <div class="product-card" onclick="selectProduct('Home Insurance')">
+                            <div class="product-icon">🏠</div>
+                            <h3>Home Insurance</h3>
+                            <p>Protect your home and household belongings.</p>
+                            <button class="btn-outline">Request Quote →</button>
+                        </div>
+
+                        <div class="product-card" onclick="selectProduct('Business Insurance')">
+                            <div class="product-icon">🏢</div>
+                            <h3>Business Insurance</h3>
+                            <p>Protect your business, assets and operations.</p>
+                            <button class="btn-outline">Request Quote →</button>
+                        </div>
+
+                        <div class="product-card" onclick="selectProduct('Life Insurance')">
+                            <div class="product-icon">👨‍👩‍👧</div>
+                            <h3>Life Insurance</h3>
+                            <p>Explore life protection solutions.</p>
+                            <button class="btn-outline">Request Quote →</button>
+                        </div>
+
+                        <div class="product-card" onclick="selectProduct('Other Insurance')">
+                            <div class="product-icon">📄</div>
+                            <h3>Other Insurance</h3>
+                            <p>Request quotations for other insurance needs.</p>
+                            <button class="btn-outline">Request Quote →</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REQUEST QUOTATION -->
+                <section id="request" class="content-section hidden">
+                    <div class="section-heading">
+                        <h1>Request a Quotation</h1>
+                        <p class="muted">Submit your details once to HGTL.</p>
+                    </div>
+
+                    <div class="panel">
+                        <div class="step-indicator">
+                            <span>01</span> Insurance Information
+                        </div>
+
+                        <form id="quotationForm">
+                            <div class="form-grid">
+                                <div>
+                                    <label>Insurance Product *</label>
+                                    <select id="insuranceProduct" required>
+                                        <option value="">Select product</option>
+                                        <option>Motor Insurance</option>
+                                        <option>Medical Insurance</option>
+                                        <option>Home Insurance</option>
+                                        <option>Business Insurance</option>
+                                        <option>Life Insurance</option>
+                                        <option>Other Insurance</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label>Customer Type</label>
+                                    <input id="applicationCustomerType" readonly>
+                                </div>
+                                <div class="full-width">
+                                    <label>Insurance Details *</label>
+                                    <textarea id="insuranceDetails" rows="5"
+                                              placeholder="Provide relevant insurance information..."
+                                              required></textarea>
+                                </div>
+                                <div class="full-width">
+                                    <label>Additional Information</label>
+                                    <textarea id="additionalInfo" rows="3"
+                                              placeholder="Any additional information..."></textarea>
+                                </div>
+                                <div class="full-width">
+                                    <label>Supporting Documents (Optional)</label>
+                                    <input type="file" id="supportingDocuments" multiple>
+                                    <small class="muted">Demo only: files are not uploaded to a secure server yet.</small>
+                                </div>
+                            </div>
+
+                            <div class="form-footer">
+                                <button type="reset" class="btn-outline">Clear Form</button>
+                                <button type="submit" class="btn-primary">Submit Request →</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- QUOTATIONS -->
+                <section id="quotations" class="content-section hidden">
+                    <div class="section-heading">
+                        <h1>My Quotations</h1>
+                        <p class="muted">Track your quotation applications.</p>
+                    </div>
+                    <div class="panel">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Product</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="quotationTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- OFFERS -->
+                <section id="offers" class="content-section hidden">
+                    <div class="section-heading">
+                        <h1>Available Offers</h1>
+                        <p class="muted">Compare quotations received from insurers.</p>
+                    </div>
+                    <div id="offersContainer"></div>
+                </section>
+
+                <!-- POLICIES -->
+                <section id="policies" class="content-section hidden">
+                    <div class="section-heading">
+                        <h1>My Policies</h1>
+                        <p class="muted">View your accepted quotations and policy records.</p>
+                    </div>
+                    <div class="panel">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Insurance</th>
+                                        <th>Insurer</th>
+                                        <th>Premium</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="policyTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROFILE -->
+                <section id="profile" class="content-section hidden">
+                    <div class="section-heading">
+                        <h1>My Profile</h1>
+                        <p class="muted">Manage your customer information.</p>
+                    </div>
+
+                    <div class="panel">
+                        <form id="profileForm">
+                            <label>Full Name</label>
+                            <input id="profileName" required>
+
+                            <label>Email Address</label>
+                            <input id="profileEmail" type="email" readonly>
+
+                            <label>Phone Number</label>
+                            <input id="profilePhone" required>
+
+                            <label>Customer Type</label>
+                            <input id="profileType" readonly>
+
+                            <button class="btn-primary" type="submit">Save Changes</button>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </section>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
